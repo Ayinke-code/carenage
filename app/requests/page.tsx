@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { formatPeriod } from "@/lib/rules";
 import { requireRole } from "@/lib/session";
-import { decideBooking } from "./actions";
+import DecisionForm from "./DecisionForm";
 import StatusBadge from "@/components/StatusBadge";
 
 export default async function RequestsPage() {
@@ -30,26 +30,13 @@ export default async function RequestsPage() {
             </p>
             <p className="text-sm text-gray-600">Armateur : {b.vessel.owner.name}</p>
             <p className="text-sm text-gray-600">
-              {b.slot.shipyard.name} · {b.slot.startDate.toLocaleDateString("fr-FR")} →{" "}
-              {b.slot.endDate.toLocaleDateString("fr-FR")}
+              {b.slot.shipyard.name} · {formatPeriod(b.slot)}
               {b.slot.dockName ? ` · ${b.slot.dockName}` : ""}
             </p>
             {b.message && <p className="mt-1 text-sm italic">« {b.message} »</p>}
             <div className="mt-2"><StatusBadge status={b.status} /></div>
 
-            {b.status === "PENDING" && (
-              <form action={decideBooking} className="mt-3 flex gap-2">
-                <input type="hidden" name="bookingId" value={b.id} />
-                <button name="decision" value="ACCEPTED"
-                  className="rounded bg-green-700 px-3 py-1 text-sm text-white">
-                  Accepter
-                </button>
-                <button name="decision" value="REJECTED"
-                  className="rounded bg-red-700 px-3 py-1 text-sm text-white">
-                  Refuser
-                </button>
-              </form>
-            )}
+            <DecisionForm bookingId={b.id} canDecide={b.status === "PENDING"} />
           </li>
         ))}
         {bookings.length === 0 && <p className="text-gray-500">Aucune demande.</p>}

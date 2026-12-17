@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { requestBooking } from "./actions";
+import { requestBookingAction } from "./actions";
 
 export default function RequestForm({
   vesselId,
@@ -10,7 +10,7 @@ export default function RequestForm({
   vesselId: string;
   slotId: string;
 }) {
-  const [state, action, pending] = useActionState(requestBooking, undefined);
+  const [state, action, pending] = useActionState(requestBookingAction, undefined);
 
   return (
     <form action={action} className="mt-2 flex flex-col gap-2">

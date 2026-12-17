@@ -1,7 +1,13 @@
-import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { prisma } from "../lib/prisma";
 
-const prisma = new PrismaClient();
+// Dates calculées à partir d'aujourd'hui : la démo a toujours des créneaux à venir
+function inDays(days: number) {
+  const date = new Date();
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date;
+}
 
 async function main() {
   // On repart d'une base propre à chaque exécution
@@ -54,13 +60,13 @@ async function main() {
   });
 
   const slot1 = await prisma.slot.create({
-    data: { shipyardId: nantes.id, dockName: "Cale 1", startDate: new Date("2027-02-01"), endDate: new Date("2027-02-10") },
+    data: { shipyardId: nantes.id, dockName: "Cale 1", startDate: inDays(30), endDate: inDays(39) },
   });
   await prisma.slot.create({
-    data: { shipyardId: nantes.id, dockName: "Cale 1", startDate: new Date("2027-03-01"), endDate: new Date("2027-03-12") },
+    data: { shipyardId: nantes.id, dockName: "Cale 1", startDate: inDays(60), endDate: inDays(71) },
   });
   await prisma.slot.create({
-    data: { shipyardId: marseille.id, dockName: "Bassin A", startDate: new Date("2027-02-15"), endDate: new Date("2027-02-28") },
+    data: { shipyardId: marseille.id, dockName: "Bassin A", startDate: inDays(45), endDate: inDays(58) },
   });
 
   await prisma.booking.create({

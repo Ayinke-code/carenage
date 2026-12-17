@@ -2,7 +2,6 @@
 
 import { useActionState } from "react";
 import { login } from "./actions";
-import StatusBadge from "@/components/StatusBadge";
 
 export default function LoginPage() {
   const [state, action, pending] = useActionState(login, undefined);

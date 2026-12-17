@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { formatPeriod } from "@/lib/rules";
 import { requireRole } from "@/lib/session";
 import RequestForm from "./RequestForm";
-import StatusBadge from "@/components/StatusBadge";
 
 export default async function SearchPage({
   searchParams,
@@ -28,7 +27,7 @@ export default async function SearchPage({
         },
         include: {
           slots: {
-            where: { isAvailable: true, startDate: { gte: new Date() } },
+            where: { isAvailable: true, startDate: { gt: new Date() } },
             orderBy: { startDate: "asc" },
           },
         },
@@ -92,7 +91,7 @@ export default async function SearchPage({
           <section key={y.id} className="rounded-lg border border-slate-200 bg-white shadow-sm p-4">
             <h2 className="font-semibold">{y.name}</h2>
             <p className="text-sm text-gray-600">
-              {y.port} · dock jusqu'à {y.maxLengthM} m / {y.maxDraftM} m
+              {y.port} · dock jusqu&apos;à {y.maxLengthM} m / {y.maxDraftM} m
             </p>
             <p className="text-sm text-gray-600">Services : {y.services.join(", ")}</p>
 
@@ -103,8 +102,7 @@ export default async function SearchPage({
               {y.slots.map((s) => (
                 <div key={s.id} className="rounded-lg border border-slate-200 bg-white shadow-sm p-3">
                   <p className="text-sm font-medium">
-                    {s.startDate.toLocaleDateString("fr-FR")} →{" "}
-                    {s.endDate.toLocaleDateString("fr-FR")}
+                    {formatPeriod(s)}
                     {s.dockName ? ` · ${s.dockName}` : ""}
                   </p>
                   <RequestForm vesselId={vessel.id} slotId={s.id} />

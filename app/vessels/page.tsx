@@ -1,8 +1,6 @@
-import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/session";
 import AddVesselForm from "./AddVesselForm";
-import StatusBadge from "@/components/StatusBadge";
 
 export default async function VesselsPage() {
   const session = await requireRole("OWNER");
@@ -23,11 +21,11 @@ export default async function VesselsPage() {
           <li key={v.id} className="rounded-lg border border-slate-200 bg-white shadow-sm p-3">
             <p className="font-medium">{v.name}</p>
             <p className="text-sm text-gray-600">
-              {v.type} · {v.lengthM} m · tirant d'eau {v.draftM} m
+              {v.type} · {v.lengthM} m · tirant d&apos;eau {v.draftM} m
             </p>
           </li>
         ))}
-        {vessels.length === 0 && <p className="text-gray-500">Aucun navire pour l'instant.</p>}
+        {vessels.length === 0 && <p className="text-gray-500">Aucun navire pour l&apos;instant.</p>}
       </ul>
 
       <AddVesselForm />

@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
+  // Ne pas recréer AGENTS.md à chaque `npm run dev`
+  agentRules: false,
   turbopack: {
     rules: {
       "*.css": {

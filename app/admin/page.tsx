@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { formatPeriod } from "@/lib/rules";
 import { requireRole } from "@/lib/session";
 import StatusBadge from "@/components/StatusBadge";
 
@@ -58,8 +59,7 @@ export default async function AdminPage({
             </p>
             <div className="mt-1 flex items-center gap-2 text-gray-600">
               <span>
-                {b.slot.startDate.toLocaleDateString("fr-FR")} →{" "}
-                {b.slot.endDate.toLocaleDateString("fr-FR")}
+                {formatPeriod(b.slot)}
               </span>
               <StatusBadge status={b.status} />
             </div>
