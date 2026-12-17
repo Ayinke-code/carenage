@@ -82,7 +82,7 @@ Les tests de concurrence rejouent 20 fois chaque situation, par exemple 8 demand
 
 ## Ma contribution
 
-Projet individuel : modélisation de la base, développement, tests et documentation. Des outils d'IA m'ont aidée à écrire une partie du code et des tests.
+Projet individuel : modélisation de la base, développement, tests et documentation.
 
 ## Améliorations prévues
 
